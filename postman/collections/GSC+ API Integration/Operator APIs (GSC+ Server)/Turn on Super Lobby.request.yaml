@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{gsc_base_url}}/superlobby/launch"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{\n  \"operator_code\": \"{{operator_code}}\",\n  \"member_account\": \"{{member_account}}\",\n  \"currency\": \"CNY\",\n  \"platform\": \"WEB\",\n  \"operator_lobby_url\": \"https://mylobby.com\",\n  \"sign\": \"MD5_SIGNATURE_HERE\",\n  \"request_time\": \"1694617425\"\n}'
+order: 7000

@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: a510ecfd-4f2f-4c66-ba2f-2c2ee0681644
+
+localResources:
+  collections:
+    - ../postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/GSC+ API Integration: 12393d49-34f7-46bb-b21f-0022887f0092

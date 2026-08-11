@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{base_url}}/v1/api/seamless/deposit"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{\n  \"batch_requests\": [\n    {\n      \"member_account\": \"{{member_account}}\",\n      \"product_code\": 1002,\n      \"game_type\": \"POKER\",\n      \"transactions\": [\n        {\n          \"id\": \"tx12346\",\n          \"action\": \"settled\",\n          \"wager_code\": \"wager123\",\n          \"wager_status\": \"SETTLED\",\n          \"amount\": 20\n        }\n      ]\n    }\n  ],\n  \"operator_code\": \"{{operator_code}}\",\n  \"currency\": \"CNY\",\n  \"sign\": \"MD5_SIGNATURE_HERE\",\n  \"request_time\": \"1694617425\"\n}'
+order: 3000

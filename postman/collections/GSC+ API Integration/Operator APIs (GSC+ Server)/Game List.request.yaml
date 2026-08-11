@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{gsc_base_url}}/api/operators/provider-games?operator_code={{operator_code}}&product_code=1001&sign=MD5_SIGNATURE_HERE&request_time=1694617425"
+method: GET
+queryParams:
+  operator_code: "{{operator_code}}"
+  product_code: "1001"
+  sign: MD5_SIGNATURE_HERE
+  request_time: "1694617425"
+order: 4000

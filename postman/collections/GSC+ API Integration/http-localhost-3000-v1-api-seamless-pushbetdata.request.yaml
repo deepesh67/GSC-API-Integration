@@ -1,0 +1,29 @@
+$kind: http-request
+name: http://localhost:3000/v1/api/seamless/pushbetdata
+description: ""
+url: http://localhost:3000/api/operator/launch-game
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \  \"operator_code\": \"ABCD\",\r
+
+    \  \"member_account\": \"testuser123\",\r
+
+    \  \"password\": \"player_password\",\r
+
+    \  \"currency\": \"CNY\",\r
+
+    \  \"product_code\": 1001,\r
+
+    \  \"game_type\": \"Slot\",\r
+
+    \  \"platform\": \"WEB\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: ""
+    language: text/javascript
+order: 2789318906086136

@@ -1,0 +1,221 @@
+{
+  "info": {
+    "name": "GSC+ API Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Seamless Wallet APIs (Local)",
+      "item": [
+        {
+          "name": "Balance",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"batch_requests\\\": [\\n    {\\n      \\\"member_account\\\": \\\"{{member_account}}\\\",\\n      \\\"product_code\\\": 1002\\n    }\\n  ],\\n  \\\"operator_code\\\": \\\"{{operator_code}}\\\",\\n  \\\"currency\\\": \\\"CNY\\\",\\n  \\\"sign\\\": \\\"MD5_SIGNATURE_HERE\\\",\\n  \\\"request_time\\\": \\\"1694617425\\\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/api/seamless/balance",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "api", "seamless", "balance"]
+            }
+          }
+        },
+        {
+          "name": "Withdraw",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"batch_requests\\\": [\\n    {\\n      \\\"member_account\\\": \\\"{{member_account}}\\\",\\n      \\\"product_code\\\": 1002,\\n      \\\"game_type\\\": \\\"POKER\\\",\\n      \\\"transactions\\\": [\\n        {\\n          \\\"id\\\": \\\"tx12345\\\",\\n          \\\"action\\\": \\\"bet\\\",\\n          \\\"wager_code\\\": \\\"wager123\\\",\\n          \\\"wager_status\\\": \\\"BET\\\",\\n          \\\"amount\\\": 10\\n        }\\n      ]\\n    }\\n  ],\\n  \\\"operator_code\\\": \\\"{{operator_code}}\\\",\\n  \\\"currency\\\": \\\"CNY\\\",\\n  \\\"sign\\\": \\\"MD5_SIGNATURE_HERE\\\",\\n  \\\"request_time\\\": \\\"1694617425\\\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/api/seamless/withdraw",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "api", "seamless", "withdraw"]
+            }
+          }
+        },
+        {
+          "name": "Deposit",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"batch_requests\\\": [\\n    {\\n      \\\"member_account\\\": \\\"{{member_account}}\\\",\\n      \\\"product_code\\\": 1002,\\n      \\\"game_type\\\": \\\"POKER\\\",\\n      \\\"transactions\\\": [\\n        {\\n          \\\"id\\\": \\\"tx12346\\\",\\n          \\\"action\\\": \\\"settled\\\",\\n          \\\"wager_code\\\": \\\"wager123\\\",\\n          \\\"wager_status\\\": \\\"SETTLED\\\",\\n          \\\"amount\\\": 20\\n        }\\n      ]\\n    }\\n  ],\\n  \\\"operator_code\\\": \\\"{{operator_code}}\\\",\\n  \\\"currency\\\": \\\"CNY\\\",\\n  \\\"sign\\\": \\\"MD5_SIGNATURE_HERE\\\",\\n  \\\"request_time\\\": \\\"1694617425\\\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/api/seamless/deposit",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "api", "seamless", "deposit"]
+            }
+          }
+        },
+        {
+          "name": "Push Bet Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"operator_code\\\": \\\"{{operator_code}}\\\",\\n  \\\"wagers\\\": [\\n    {\\n      \\\"member_account\\\": \\\"{{member_account}}\\\",\\n      \\\"bet_amount\\\": 10,\\n      \\\"valid_bet_amount\\\": 10,\\n      \\\"prize_amount\\\": 20,\\n      \\\"tip_amount\\\": 0,\\n      \\\"wager_type\\\": \\\"NORMAL\\\",\\n      \\\"wager_code\\\": \\\"wager123\\\",\\n      \\\"wager_status\\\": \\\"SETTLED\\\",\\n      \\\"round_id\\\": \\\"95978\\\",\\n      \\\"channel_code\\\": \\\"gscp\\\",\\n      \\\"game_type\\\": \\\"POKER\\\",\\n      \\\"settled_at\\\": 1697439181000,\\n      \\\"created_at\\\": 1697435181000,\\n      \\\"product_code\\\": 1001,\\n      \\\"game_code\\\": \\\"1001\\\",\\n      \\\"currency\\\": \\\"CNY\\\"\\n    }\\n  ],\\n  \\\"sign\\\": \\\"MD5_SIGNATURE_HERE\\\",\\n  \\\"request_time\\\": \\\"1694617425\\\"\\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/api/seamless/pushbetdata",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "api", "seamless", "pushbetdata"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operator APIs (GSC+ Server)",
+      "item": [
+        {
+          "name": "Launch Game",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"operator_code\\\": \\\"{{operator_code}}\\\",\\n  \\\"member_account\\\": \\\"{{member_account}}\\\",\\n  \\\"password\\\": \\\"player_password\\\",\\n  \\\"currency\\\": \\\"CNY\\\",\\n  \\\"product_code\\\": 1001,\\n  \\\"game_type\\\": \\\"Slot\\\",\\n  \\\"ip\\\": \\\"127.0.0.1\\\",\\n  \\\"platform\\\": \\\"WEB\\\",\\n  \\\"sign\\\": \\\"MD5_SIGNATURE_HERE\\\",\\n  \\\"request_time\\\": 1694617425\\n}"
+            },
+            "url": {
+              "raw": "{{gsc_base_url}}/api/operators/launch-game",
+              "host": ["{{gsc_base_url}}"],
+              "path": ["api", "operators", "launch-game"]
+            }
+          }
+        },
+        {
+          "name": "Wager List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gsc_base_url}}/api/operators/wagers?operator_code={{operator_code}}&sign=MD5_SIGNATURE_HERE&request_time=1694617425&start=169155100000&end=169155100000",
+              "host": ["{{gsc_base_url}}"],
+              "path": ["api", "operators", "wagers"],
+              "query": [
+                { "key": "operator_code", "value": "{{operator_code}}" },
+                { "key": "sign", "value": "MD5_SIGNATURE_HERE" },
+                { "key": "request_time", "value": "1694617425" },
+                { "key": "start", "value": "169155100000" },
+                { "key": "end", "value": "169155100000" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Wager Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gsc_base_url}}/api/operators/wagers/12345?operator_code={{operator_code}}&sign=MD5_SIGNATURE_HERE&request_time=1694617425",
+              "host": ["{{gsc_base_url}}"],
+              "path": ["api", "operators", "wagers", "12345"],
+              "query": [
+                { "key": "operator_code", "value": "{{operator_code}}" },
+                { "key": "sign", "value": "MD5_SIGNATURE_HERE" },
+                { "key": "request_time", "value": "1694617425" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Game List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gsc_base_url}}/api/operators/provider-games?operator_code={{operator_code}}&product_code=1001&sign=MD5_SIGNATURE_HERE&request_time=1694617425",
+              "host": ["{{gsc_base_url}}"],
+              "path": ["api", "operators", "provider-games"],
+              "query": [
+                { "key": "operator_code", "value": "{{operator_code}}" },
+                { "key": "product_code", "value": "1001" },
+                { "key": "sign", "value": "MD5_SIGNATURE_HERE" },
+                { "key": "request_time", "value": "1694617425" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Game History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gsc_base_url}}/api/operators/wager123/game-history?operator_code={{operator_code}}&sign=MD5_SIGNATURE_HERE&request_time=1694617425",
+              "host": ["{{gsc_base_url}}"],
+              "path": ["api", "operators", "wager123", "game-history"],
+              "query": [
+                { "key": "operator_code", "value": "{{operator_code}}" },
+                { "key": "sign", "value": "MD5_SIGNATURE_HERE" },
+                { "key": "request_time", "value": "1694617425" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Product List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gsc_base_url}}/api/operators/available-products?operator_code={{operator_code}}&sign=MD5_SIGNATURE_HERE&request_time=1694617425",
+              "host": ["{{gsc_base_url}}"],
+              "path": ["api", "operators", "available-products"],
+              "query": [
+                { "key": "operator_code", "value": "{{operator_code}}" },
+                { "key": "sign", "value": "MD5_SIGNATURE_HERE" },
+                { "key": "request_time", "value": "1694617425" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Turn on Super Lobby",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\\"operator_code\\\": \\\"{{operator_code}}\\\",\\n  \\\"member_account\\\": \\\"{{member_account}}\\\",\\n  \\\"currency\\\": \\\"CNY\\\",\\n  \\\"platform\\\": \\\"WEB\\\",\\n  \\\"operator_lobby_url\\\": \\\"https://mylobby.com\\\",\\n  \\\"sign\\\": \\\"MD5_SIGNATURE_HERE\\\",\\n  \\\"request_time\\\": \\\"1694617425\\\"\\n}"
+            },
+            "url": {
+              "raw": "{{gsc_base_url}}/superlobby/launch",
+              "host": ["{{gsc_base_url}}"],
+              "path": ["superlobby", "launch"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000", "type": "string" },
+    { "key": "gsc_base_url", "value": "https://staging.gsimw.com", "type": "string" },
+    { "key": "operator_code", "value": "ABCD", "type": "string" },
+    { "key": "secret_key", "value": "secret123", "type": "string" },
+    { "key": "member_account", "value": "testuser123", "type": "string" }
+  ]
+}

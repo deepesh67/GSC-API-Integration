@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{base_url}}/v1/api/seamless/pushbetdata"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{\n  \"operator_code\": \"{{operator_code}}\",\n  \"wagers\": [\n    {\n      \"member_account\": \"{{member_account}}\",\n      \"bet_amount\": 10,\n      \"valid_bet_amount\": 10,\n      \"prize_amount\": 20,\n      \"tip_amount\": 0,\n      \"wager_type\": \"NORMAL\",\n      \"wager_code\": \"wager123\",\n      \"wager_status\": \"SETTLED\",\n      \"round_id\": \"95978\",\n      \"channel_code\": \"gscp\",\n      \"game_type\": \"POKER\",\n      \"settled_at\": 1697439181000,\n      \"created_at\": 1697435181000,\n      \"product_code\": 1001,\n      \"game_code\": \"1001\",\n      \"currency\": \"CNY\"\n    }\n  ],\n  \"sign\": \"MD5_SIGNATURE_HERE\",\n  \"request_time\": \"1694617425\"\n}'
+order: 4000

@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{gsc_base_url}}/api/operators/wagers?operator_code={{operator_code}}&sign=MD5_SIGNATURE_HERE&request_time=1694617425&start=169155100000&end=169155100000"
+method: GET
+queryParams:
+  operator_code: "{{operator_code}}"
+  sign: MD5_SIGNATURE_HERE
+  request_time: "1694617425"
+  start: "169155100000"
+  end: "169155100000"
+order: 2000

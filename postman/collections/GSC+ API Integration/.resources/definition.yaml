@@ -1,0 +1,7 @@
+$kind: collection
+variables:
+  base_url: http://localhost:3000
+  gsc_base_url: https://staging.gsimw.com
+  operator_code: ABCD
+  secret_key: secret123
+  member_account: testuser123
